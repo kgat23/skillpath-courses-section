@@ -23,23 +23,6 @@ Both endpoints are unauthenticated GET-only, and both return a 404 or 500
 roughly 1 in 3 calls on purpose — that failure rate is what the courses
 section is actually built to survive.
 
-## Setting this up in Framer (do this yourself, in the Framer app)
-
-1. Create a new Framer project, name the page "Skillpath."
-2. **Hero section** — plain Framer layers, no code needed:
-   - Headline (e.g. "Learn skills that actually pay off")
-   - One subhead line
-   - One button (link it wherever — doesn't need to go anywhere real)
-3. **Courses section** — this is the code component:
-   - In Framer, go to Assets → Code → **New Code File**, paste in `CoursesSection.tsx`.
-   - Drag the component onto the canvas from the Assets panel.
-   - Set width to `100%` / fill, and give it a fixed position under the hero.
-   - You should see two property controls in the right-hand panel: **Accent Color** and **Max Courses** — confirm changing them updates the canvas without touching code.
-4. **Footer section** — plain Framer layers:
-   - Three text links (e.g. "About", "Courses", "Contact") — don't need real destinations.
-   - One copyright line, e.g. "© 2026 Skillpath."
-5. Publish the page (free plan is fine) and grab the published URL.
-
 ## Why the component is built the way it is
 
 - **Retries before erroring.** Both endpoints fail ~1/3 of the time *on purpose*. A single failed request isn't a real outage, so `fetchWithRetry` tries up to 3 times (with a short backoff) before surfacing an error. This isn't hiding the flakiness — the four required states (loading / error / empty / success) are all still real and reachable, it just means a genuinely broken API (not just a lucky bad roll) is what triggers the error state, which is closer to how you'd want this to behave in production.
