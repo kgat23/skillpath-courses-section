@@ -3,9 +3,25 @@
 A Framer landing page for a fake learning platform ("Skillpath"), with a
 live-data courses section built as a React code component.
 
+**Live page:** https://bulky-brand-492490.framer.app/
+**Note / retro:** [`NOTE.md`](NOTE.md)
+
 ## What's in this repo
 
 - [`src/CoursesSection.tsx`](src/CoursesSection.tsx) — the code component. This is the whole assignment's actual test: it fetches `GET /assignment/course-data` and `GET /assignment/country-code` from `https://syncsphere-hiv6.onrender.com`, handles the ~1-in-3 failure rate on both endpoints, formats price in the right currency, and exposes two property controls (accent color, max courses shown).
+
+## API
+
+```
+Base URL: https://syncsphere-hiv6.onrender.com
+
+GET /assignment/course-data    -> Course[]   (5–10 items, count varies)
+GET /assignment/country-code   -> { country_code: "IN" | "US" }
+```
+
+Both endpoints are unauthenticated GET-only, and both return a 404 or 500
+roughly 1 in 3 calls on purpose — that failure rate is what the courses
+section is actually built to survive.
 
 ## Setting this up in Framer (do this yourself, in the Framer app)
 
